@@ -36,6 +36,13 @@ node --test       # 테스트 (Node 내장 테스트 러너)
 
 내부 링크와 에셋은 상대 경로로 써서, 서버 없이 `dist/index.html`을 바로 열거나 하위 경로에 배포해도 동작하게 한다.
 
+## 배포
+
+`master`에 푸시하면 `.github/workflows/deploy.yml`이 테스트와 빌드를 거쳐 `dist/`를 GitHub Pages에 배포한다. 테스트나 빌드가 실패하면 배포하지 않는다.
+
+- 주소: https://kdw0971-sys.github.io/my-blog/
+- 저장소가 공개이므로 `draft: true`인 글도 원본은 누구나 볼 수 있다.
+
 ## 글 형식
 
 ```markdown
