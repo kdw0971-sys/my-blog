@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{pageTitle}}</title>
+  <meta name="description" content="{{description}}">
+  <link rel="icon" href="data:,">
+  <script>
+    // 화면이 깜빡이지 않도록 저장된 테마를 첫 렌더링 전에 적용한다.
+    try {
+      var theme = localStorage.getItem('theme');
+      if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+    } catch (error) {}
+  </script>
+  <link rel="stylesheet" href="{{root}}assets/style.css">
+  <script src="{{root}}assets/theme.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="site-header">
+    <a class="site-name" href="{{root}}index.html">{{siteName}}</a>
+    <button class="theme-toggle" type="button" hidden></button>
+  </header>
+  <main id="main" tabindex="-1">
+{{{content}}}
+  </main>
+</body>
+</html>
