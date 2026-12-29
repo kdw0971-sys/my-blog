@@ -135,6 +135,48 @@ time { color: var(--muted); font-size: 0.9rem; }
 .search input::placeholder { color: var(--muted); opacity: 1; }
 .search-status { min-height: 1.8em; margin: 0.5rem 0 0; color: var(--muted); font-size: 0.9rem; }
 
+/* 웹앱 카드 */
+.apps { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+.apps h2 { margin: 0 0 1rem; font-size: 1.4rem; }
+.app-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.app-card {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.app-card:hover { border-color: var(--control-border); }
+.app-card h3 { margin: 0.75rem 1rem 0.25rem; font-size: 1.1rem; }
+.app-card p { margin: 0 1rem 1rem; color: var(--muted); }
+.app-title { color: inherit; text-decoration: none; }
+.app-card:hover .app-title { color: var(--accent); text-decoration: underline; }
+/* 카드 전체를 링크의 클릭 영역으로 쓴다. */
+.app-title::after { position: absolute; inset: 0; content: ""; }
+.app-preview {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+.app-preview img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* 웹앱을 두 배 크기로 그린 뒤 절반으로 줄여 화면 전체를 보여준다. */
+.app-preview iframe {
+  display: block;
+  width: 200%;
+  height: 200%;
+  border: 0;
+  transform: scale(0.5);
+  transform-origin: 0 0;
+}
+
 /* 글 본문 */
 .post-body h1, .post-body h2 { margin: 2.75rem 0 1rem; font-size: 1.4rem; }
 .post-body h3 { margin: 2rem 0 0.75rem; font-size: 1.15rem; }
