@@ -1,0 +1,233 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fdfdfc, #16181c);
+  --text: light-dark(#24292f, #dfe3e8);
+  --accent: light-dark(#0b5cad, #7fb8ff);
+  --on-accent: light-dark(#ffffff, #16181c);
+  --panel: light-dark(#eceff2, #2b3038);
+  --line: rgb(128 128 128 / 0.5);
+  --controls-width: 284px;
+  --board-max: min(32rem, max(16rem, 100vh - 8rem));
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 8px 16px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, "Malgun Gothic", sans-serif;
+  line-height: 1.4;
+}
+
+h1,
+p {
+  margin: 0;
+}
+
+main {
+  display: grid;
+  justify-items: center;
+  gap: 8px 24px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.home-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent);
+}
+
+h1 {
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+/* 그림판 */
+
+.board {
+  position: relative;
+  width: min(100%, var(--board-max));
+  aspect-ratio: 1;
+  /* 투명한 칸을 알아볼 수 있게 칸마다 2×2 체크무늬를 깐다. */
+  background: conic-gradient(#d5d9de 25%, #ffffff 0 50%, #d5d9de 0 75%, #ffffff 0) 0 0 / 6.25% 6.25%;
+  box-shadow: 0 0 0 1px #808080;
+  cursor: crosshair;
+  forced-color-adjust: none;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* var()가 든 선언은 모르는 값이어도 무시되지 않으므로 순서 대신 @supports로 나눈다. */
+@supports (width: round(down, 1svh, 1px)) {
+  :root {
+    --board-max: min(32rem, max(16rem, 100svh - 8rem));
+  }
+
+  .board {
+    width: round(down, min(100%, var(--board-max)), 16px);
+  }
+}
+
+.board canvas,
+.grid-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.board canvas {
+  image-rendering: pixelated;
+}
+
+.grid-lines {
+  background:
+    linear-gradient(to right, var(--line) 1px, transparent 1px) 0 0 / 6.25% 6.25%,
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px) 0 0 / 6.25% 6.25%;
+  pointer-events: none;
+}
+
+.cursor {
+  position: absolute;
+  top: calc(var(--y) * 6.25%);
+  left: calc(var(--x) * 6.25%);
+  width: 6.25%;
+  height: 6.25%;
+  outline: 2px solid #000000;
+  box-shadow: inset 0 0 0 2px #ffffff;
+  pointer-events: none;
+}
+
+/* 조작부 */
+
+.controls {
+  display: grid;
+  gap: 8px;
+  width: var(--controls-width);
+}
+
+fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  padding: 0 0 4px;
+}
+
+.palette {
+  display: grid;
+  grid-template-columns: repeat(6, 44px);
+  gap: 4px;
+}
+
+.palette label {
+  position: relative;
+  cursor: pointer;
+}
+
+.swatch {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  forced-color-adjust: none;
+}
+
+.swatch.eraser {
+  background: #ffffff;
+  color: #24292f;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.palette input:checked + .swatch {
+  box-shadow: inset 0 0 0 2px #ffffff, inset 0 0 0 4px #000000;
+}
+
+.palette input:focus-visible + .swatch {
+  outline: 3px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.edit-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+button {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button.secondary {
+  background: var(--panel);
+  color: var(--text);
+}
+
+.status {
+  min-height: 1.4em;
+  overflow-wrap: anywhere;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (min-width: 640px) {
+  nav,
+  main {
+    max-width: calc(32rem + 24px + var(--controls-width));
+    margin-inline: auto;
+  }
+
+  main {
+    grid-template-columns: min(100% - 24px - var(--controls-width), var(--board-max)) var(--controls-width);
+    align-items: start;
+    justify-items: start;
+  }
+
+  h1 {
+    grid-column: 1 / -1;
+  }
+}
