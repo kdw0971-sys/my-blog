@@ -6,7 +6,7 @@
   --on-accent: light-dark(#ffffff, #16181c);
   --board: light-dark(#8f9baa, #2b3038);
   --cell: light-dark(#a7b2bf, #3a414b);
-  --panel: light-dark(#eceff2, #2b3038);
+  --surface: light-dark(#f2f3f5, #22252b);
   --veil: light-dark(rgb(253 253 252 / 0.93), rgb(22 24 28 / 0.93));
   --gap: 8px;
 }
@@ -90,7 +90,7 @@ h1 {
   min-width: 4.5rem;
   padding: 4px 10px;
   border-radius: 6px;
-  background: var(--panel);
+  background: var(--surface);
 }
 
 .scoreboard dt {

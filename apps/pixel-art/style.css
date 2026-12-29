@@ -4,7 +4,7 @@
   --text: light-dark(#24292f, #dfe3e8);
   --accent: light-dark(#0b5cad, #7fb8ff);
   --on-accent: light-dark(#ffffff, #16181c);
-  --panel: light-dark(#eceff2, #2b3038);
+  --surface: light-dark(#f2f3f5, #22252b);
   --line: rgb(128 128 128 / 0.5);
   --controls-width: 284px;
   --board-max: min(32rem, max(16rem, 100vh - 8rem));
@@ -195,8 +195,13 @@ button {
 }
 
 button.secondary {
-  background: var(--panel);
+  background: var(--surface);
   color: var(--text);
+}
+
+.hint {
+  font-size: 0.875rem;
+  word-break: keep-all;
 }
 
 .status {
