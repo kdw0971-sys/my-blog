@@ -96,7 +96,7 @@ check('인용문과 구분선', [
 
 test('표', () => {
   const html = renderMarkdown('| 가 | 나 |\n| :-- | --: |\n| `a\\|b` | **2** |\n| 3 |\n\n끝');
-  assert.match(html, /^<div class="table-wrap" tabindex="0"><table>/);
+  assert.match(html, /^<div class="table-wrap" tabindex="0" role="region" aria-label="표"><table>/);
   assert.match(html, /<th style="text-align: left">가<\/th><th style="text-align: right">나<\/th>/);
   assert.match(html, /<code>a\|b<\/code><\/td><td style="text-align: right"><strong>2<\/strong>/);
   assert.match(html, /<td style="text-align: left">3<\/td><td style="text-align: right"><\/td>/);

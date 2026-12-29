@@ -10,6 +10,7 @@ const ASSETS_DIR = path.join(__dirname, 'assets');
 const APP_INFO = 'app.json';
 // 웹앱 폴더 바로 아래에 있어도 배포하지 않는 작업용 파일
 const APP_PRIVATE_FILES = [APP_INFO, 'spec.md', 'review.md'];
+const IMAGE_EXTENSIONS = ['.svg', '.png', '.jpg', '.jpeg', '.webp', '.gif', '.avif'];
 
 const templates = Object.fromEntries(['layout', 'list', 'post'].map((name) =>
   [name, fs.readFileSync(path.join(__dirname, 'templates', `${name}.html`), 'utf8')]));
@@ -45,8 +46,10 @@ function readApp(dir, slug) {
     const isFile = (file) => fs.statSync(path.join(dir, file), { throwIfNoEntry: false })?.isFile();
     if (!isFile('index.html')) throw new Error('같은 폴더에 index.html이 없습니다');
     if (preview !== undefined) {
-      const inside = typeof preview === 'string' && !path.relative(dir, path.join(dir, preview)).startsWith('..');
-      if (!inside || !isFile(preview)) {
+      const relative = typeof preview === 'string' ? path.relative(dir, path.join(dir, preview)) : '..';
+      const inside = relative.split(path.sep)[0] !== '..';
+      const isImage = IMAGE_EXTENSIONS.includes(path.extname(relative).toLowerCase());
+      if (!inside || !isImage || !isFile(preview)) {
         throw new Error(`preview는 웹앱 폴더 안의 이미지 파일이어야 합니다: "${preview}"`);
       }
     }

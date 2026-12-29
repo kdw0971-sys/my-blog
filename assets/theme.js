@@ -25,6 +25,17 @@
   });
 
   systemDark.addEventListener('change', updateLabel);
+  // 뒤로 가기로 되살아난 페이지에는 다른 페이지에서 바꾼 테마가 반영되어 있지 않다.
+  window.addEventListener('pageshow', (event) => {
+    if (!event.persisted) return;
+    try {
+      const theme = localStorage.getItem('theme');
+      if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
+    } catch {
+      // 저장소를 쓸 수 없으면 현재 테마를 유지한다.
+    }
+    updateLabel();
+  });
   updateLabel();
   button.hidden = false;
 })();

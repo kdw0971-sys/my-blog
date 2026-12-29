@@ -138,5 +138,10 @@ test('웹앱 정보가 잘못되면 기존 결과물을 두고 오류를 낸다'
   fails({ title: '앱' }, /description/);
   fails({ ...info, preview: 'none.png' }, /preview/);
   fails({ ...info, preview: '../../posts/a.md' }, /preview/);
+  blog.writeApp('x', { 'spec.md': '' });
+  fails({ ...info, preview: 'spec.md' }, /preview/);
+  fails({ ...info, preview: 'index.html' }, /preview/);
+  blog.writeApp('y', { 'index.html': '앱', 'a.png': '' });
+  fails({ ...info, preview: '../y/a.png' }, /preview/);
   assert.ok(blog.exists('posts/a.html'));
 });

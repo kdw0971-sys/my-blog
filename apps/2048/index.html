@@ -7,12 +7,17 @@
   <meta name="description" content="방향키나 스와이프로 타일을 밀어 같은 숫자를 합치는 퍼즐 게임">
   <script>
     // 화면이 깜빡이지 않도록 그리기 전에 블로그에서 고른 테마를 적용한다.
-    try {
-      const theme = localStorage.getItem('theme');
-      if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
-    } catch {
-      // 저장소를 쓸 수 없으면 시스템 설정을 따른다.
+    function applyTheme() {
+      try {
+        const theme = localStorage.getItem('theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch {
+        // 저장소를 쓸 수 없으면 시스템 설정을 따른다.
+      }
     }
+    applyTheme();
+    // 뒤로 가기로 되살아난 페이지에도 그사이 바꾼 테마를 적용한다.
+    window.addEventListener('pageshow', applyTheme);
   </script>
   <link rel="stylesheet" href="style.css">
   <script src="game.js" defer></script>

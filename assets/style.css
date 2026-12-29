@@ -48,6 +48,7 @@ time { color: var(--muted); font-size: 0.9rem; }
 /* 공통 틀 */
 .skip-link {
   position: absolute;
+  z-index: 1; /* clip-path가 있는 머리글보다 위에 그린다. */
   top: 0.5rem;
   left: -100vw;
   padding: 0.5rem 1rem;

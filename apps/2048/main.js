@@ -213,6 +213,11 @@
 
   board.addEventListener('pointermove', (event) => {
     if (!swipe || !event.isPrimary) return;
+    // 다른 버튼이 눌려 있으면 왼쪽 버튼을 떼도 pointerup이 오지 않는다.
+    if (!(event.buttons & 1)) {
+      swipe = null;
+      return;
+    }
     const dx = event.clientX - swipe.x;
     const dy = event.clientY - swipe.y;
     if (Math.max(Math.abs(dx), Math.abs(dy)) < SWIPE_PX) return;
@@ -221,7 +226,7 @@
     else handleMove(dy > 0 ? 'down' : 'up');
   });
 
-  for (const type of ['pointerup', 'pointercancel']) {
+  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
     board.addEventListener(type, (event) => {
       if (event.isPrimary) swipe = null;
     });
